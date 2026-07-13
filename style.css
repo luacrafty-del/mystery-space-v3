@@ -1,0 +1,333 @@
+/* =========================
+   SPACE MYSTERY STYLE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    touch-action:none;
+    background:#000;
+
+}
+
+canvas{
+
+    display:block;
+    width:100%;
+    height:100%;
+
+}
+
+/* =========================
+   JOYSTICK
+========================= */
+
+#joystick{
+
+    position:fixed;
+
+    left:40px;
+    bottom:calc(40px + env(safe-area-inset-bottom, 0px));
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    border:3px solid white;
+
+    background:rgba(255,255,255,.25);
+
+    /* Always render above the game canvas, on every browser */
+    z-index:100;
+
+    touch-action:none;
+    pointer-events:auto;
+
+}
+
+#stick{
+
+    position:absolute;
+
+    left:40px;
+    top:40px;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    background:white;
+
+    pointer-events:none;
+
+}
+
+/* =========================
+   CONNECTING OVERLAY
+========================= */
+
+#connectOverlay{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:16px;
+
+    background:#000;
+
+    color:white;
+
+    font-family:Arial;
+
+    z-index:10000;
+
+    transition:opacity .4s ease;
+
+}
+
+#connectOverlay.hidden{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+#connectSpinner{
+
+    width:44px;
+    height:44px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(255,255,255,.25);
+    border-top-color:#4aa9ff;
+
+    animation:spin .8s linear infinite;
+
+}
+
+@keyframes spin{
+    to{ transform:rotate(360deg); }
+}
+
+#connectText{
+
+    font-size:15px;
+
+    opacity:.85;
+
+}
+
+/* =========================
+   LOBBY
+========================= */
+
+#lobbyOverlay{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:14px;
+
+    background:radial-gradient(circle at 50% 30%, #1a2333, #05070d);
+
+    color:white;
+
+    font-family:Arial;
+
+    z-index:9500;
+
+    transition:opacity .4s ease;
+
+}
+
+#lobbyOverlay.hidden{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+#lobbyOverlay h1{
+
+    font-size:28px;
+
+    letter-spacing:2px;
+
+    margin-bottom:6px;
+
+}
+
+#lobbyPlayerCount{
+
+    font-size:15px;
+
+    opacity:.8;
+
+}
+
+#startGameBtn{
+
+    margin-top:10px;
+
+    padding:14px 36px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:#05070d;
+
+    background:#4aff88;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+#startGameBtn:active{
+
+    background:#2fdc6a;
+
+}
+
+#lobbyWaitingText{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    opacity:.7;
+
+}
+
+/* =========================
+   FUTURE UI
+========================= */
+
+#hud{
+
+    position:fixed;
+
+    top:12px;
+    left:12px;
+
+    padding:6px 12px;
+
+    color:white;
+
+    background:rgba(0,0,0,.4);
+
+    border-radius:8px;
+
+    font-family:Arial;
+    font-size:14px;
+
+    pointer-events:none;
+
+    z-index:10;
+
+}
+
+
+
+.red{background:red;}
+.blue{background:cyan;}
+.yellow{background:yellow;}
+.purple{background:magenta;}
+
+
+.red{background:red;}
+.blue{background:cyan;}
+.yellow{background:yellow;}
+.purple{background:magenta;}
+
+#taskOverlay{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+background:rgba(0,0,0,.7);
+
+z-index:9999;
+
+}
+
+#taskWindow{
+
+width:90%;
+max-width:450px;
+
+height:500px;
+
+background:#4aa9ff;
+
+border:5px solid white;
+
+border-radius:20px;
+
+padding:20px;
+
+color:white;
+
+font-family:Arial;
+
+display:block;
+
+}
+#taskContent{
+
+width:100%;
+height:420px;
+
+}

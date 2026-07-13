@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Space Mystery</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <button id="taskBtn" style="display:none;">
+    TASK
+</button>
+
+<div id="taskOverlay">
+
+<div id="taskWindow">
+
+
+<div id="taskContent">
+
+</div>
+
+</div>
+
+</div>
+
+<div id="hud"></div>
+
+<!-- Connecting screen -->
+<div id="connectOverlay">
+    <div id="connectSpinner"></div>
+    <div id="connectText">Connecting to server...</div>
+</div>
+
+<!-- Lobby screen -->
+<div id="lobbyOverlay" class="hidden">
+    <h1>Space Mystery</h1>
+    <div id="lobbyPlayerCount">1 player in lobby</div>
+    <button id="startGameBtn" style="display:none;">Start Game</button>
+    <div id="lobbyWaitingText" style="display:none;">Waiting for the host to start...</div>
+</div>
+
+<!-- Joystick -->
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<!-- Three.js -->
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+
+<script src="game.js"></script>
+<script src="map.js"></script>
+<script src="player.js"></script>
+<script src="network.js"></script>
+<script src="controls.js"></script>
+<script src="task.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>
